@@ -1,0 +1,11 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "scope": "#/properties/requestedAmount",
+      "label": "Requested amount",
+      "options": { "controlId": "budget.requestedAmount", "controlType": "number" }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "properties": {
+    "declarationAccepted": { "type": "boolean", "default": false, "x-validation": { "required": true, "validateOn": "submit" } }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Budget and declaration",
+  "type": "object",
+  "properties": {
+    "requestedAmount": { "type": "number", "minimum": 0 }
+  }
+}

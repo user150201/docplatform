@@ -1,0 +1,16 @@
+{
+  "title": "Work plan",
+  "type": "object",
+  "properties": {
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "maxLength": 100 },
+          "dueDate": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}
