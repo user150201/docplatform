@@ -1,0 +1,33 @@
+{
+    "type": "VerticalLayout",
+    "elements": [
+      {
+        "type": "Control",
+        "scope": "#/properties/title",
+        "label": "Project title",
+        "options": { "controlId": "general.title", "controlType": "text" }
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/isContinuation",
+        "label": "Is this a continuation project?",
+        "options": { "controlId": "general.isContinuation", "controlType": "radio" }
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/previousReference",
+        "label": "Previous project reference",
+        "options": {
+          "controlId": "general.previousReference",
+          "controlType": "text",
+          "rules": [
+            {
+              "effect": "show",
+              "type": "AND",
+              "conditions": [ { "scope": "general.isContinuation", "op": "eq", "value": true } ]
+            }
+          ]
+        }
+      }
+    ]
+  }

@@ -1,0 +1,9 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "title": { "type": "string", "maxLength": 200, "x-validation": { "required": true, "validateOn": "submit" } },
+      "isContinuation": { "type": "boolean", "default": false },
+      "previousReference": { "type": "string", "maxLength": 50 }
+    }
+  }

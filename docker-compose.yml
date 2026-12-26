@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: docplatform
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d docplatform"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:8-alpine
+  api:
+    build: ./backend
+    environment:
+      ConnectionStrings__Default: Host=postgres;Database=docplatform;Username=app;Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__Redis: redis:6379
+    ports: ["5080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+  web:
+    build: ./web
+    ports: ["4200:80"]
+    depends_on: [api]
+volumes:
+  pgdata:

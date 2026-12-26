@@ -1,0 +1,6 @@
+@DocPlatform.Api_HostAddress = http://localhost:5231
+
+GET {{DocPlatform.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
